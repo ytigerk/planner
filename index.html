@@ -17,7 +17,7 @@
   :root{
     --bg:#f6f5f2; --card:#ffffff; --ink:#1d1d1f; --sub:#8a8a8e;
     --line:#e7e5e0; --empty:#efeee9; --sun:#e0483c; --sat:#3a6fd8;
-    --fill:#6cc895;       /* 캘린더를 칠하는 색 (나중에 바꾸기 쉬움) */
+    --fill:#6cc895;       /* 캘린더를 칠하는 색 */
     --fill-ink:#1f7a4a;   /* 칠하는 색과 어울리는 진한 글자색 */
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -150,15 +150,6 @@
   .check .rl{font-size:.75rem;color:var(--sub);margin-top:.15rem}
   .check input:checked ~ .tx .nm{color:var(--sub);text-decoration:line-through}
 
-  /* 색상 고르기 */
-  .colors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem .4rem;margin-top:.9rem}
-  .sw{min-width:0;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:.3rem}
-  .sw i{display:block;width:100%;max-width:2.8rem;aspect-ratio:1;border-radius:.8rem;position:relative}
-  .sw.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
-  .sw.on i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:1rem;color:var(--c-on)}
-  .sw span{font-size:.75rem;color:var(--sub);white-space:nowrap}
-  .sw.on span{color:var(--ink);font-weight:700}
-
   /* 설정 */
   .set-group{margin-bottom:1.4rem}
   .set-title{font-size:.8rem;font-weight:700;color:var(--sub);margin:0 .4rem .5rem}
@@ -284,13 +275,6 @@
 
   <!-- 4. 설정 -->
   <div class="view" id="viewSet" hidden>
-    <div class="set-group">
-      <div class="set-title">색상</div>
-      <div class="card">
-        <div class="set-desc">캘린더를 칠하는 색과 체크 표시 색을 골라요.</div>
-        <div class="colors" id="colors"></div>
-      </div>
-    </div>
     <div class="set-group">
       <div class="set-title">백업</div>
       <div class="card">
@@ -1094,41 +1078,6 @@ replaceBtn.onclick = () => {
   data = { tasks: pending.tasks, checks: pending.checks, breaks: pending.breaks };
   saveAll(); renderAll(); closeSheet(); toast('백업으로 바꿨어요');
 };
-
-/* ======================================================================
-   색상: 칠하는 색 (fill), 진한 글자색 (ink), 다 칠한 칸 위 글자색 (on)
-   ====================================================================== */
-const COLOR_KEY = 'planner.color';
-const COLORS = [
-  { id:'green',  name:'초록', fill:'#6cc895', ink:'#1f7a4a', on:'#fff' },
-  { id:'mint',   name:'민트', fill:'#4fc7b8', ink:'#13756b', on:'#fff' },
-  { id:'sky',    name:'하늘', fill:'#5bb4ec', ink:'#1d6a9e', on:'#fff' },
-  { id:'blue',   name:'파랑', fill:'#5b8def', ink:'#2850b0', on:'#fff' },
-  { id:'purple', name:'보라', fill:'#9b7ef0', ink:'#5a3cb8', on:'#fff' },
-  { id:'pink',   name:'분홍', fill:'#f283b0', ink:'#b02f66', on:'#fff' },
-  { id:'red',    name:'빨강', fill:'#ef6b62', ink:'#b3302a', on:'#fff' },
-  { id:'orange', name:'주황', fill:'#f5a04a', ink:'#b0620f', on:'#fff' },
-  { id:'yellow', name:'노랑', fill:'#f2c94c', ink:'#8a6a00', on:'#1d1d1f' },
-  { id:'gray',   name:'회색', fill:'#9a9aa0', ink:'#55555a', on:'#fff' },
-];
-function applyColor(id){
-  const c = COLORS.find(x => x.id === id) || COLORS[0];
-  const r = document.documentElement.style;
-  r.setProperty('--fill', c.fill); r.setProperty('--fill-ink', c.ink); r.setProperty('--fill-on', c.on);
-  document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.id === c.id));
-  return c.id;
-}
-const colorsBox = document.getElementById('colors');
-COLORS.forEach(c => {
-  const b = document.createElement('button');
-  b.className = 'sw'; b.dataset.id = c.id; b.setAttribute('aria-label', c.name);
-  b.innerHTML = `<i style="background:${c.fill};--c-on:${c.on}"></i><span>${c.name}</span>`;
-  b.onclick = () => { applyColor(c.id); try{ localStorage.setItem(COLOR_KEY, c.id); }catch(e){} };
-  colorsBox.appendChild(b);
-});
-let savedColor = 'green';
-try{ savedColor = localStorage.getItem(COLOR_KEY) || 'green'; }catch(e){}
-applyColor(savedColor);
 
 /* ======================================================================
    홈 화면에 추가
