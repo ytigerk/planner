@@ -160,6 +160,9 @@
     font-size:.95rem;font-weight:700}
   .set-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
   .set-btn:disabled{opacity:.45}
+  .set-btn.danger{color:var(--sun);border-color:#f1c9c5}
+  .set-btn.danger.armed{background:var(--sun);border-color:var(--sun);color:#fff}
+  .link-btn{border:0;background:transparent;padding:.5rem 0 0;font-size:.875rem;font-weight:700;color:var(--fill-ink)}
   .howto{margin-top:.9rem;background:var(--bg);border-radius:.9rem;padding:.9rem 1rem;font-size:.875rem;line-height:1.6}
   .howto[hidden]{display:none}
   .howto ol{margin:.4rem 0 0;padding-left:1.25rem}
@@ -293,6 +296,17 @@
         <div class="set-desc" id="installDesc">홈 화면에 추가하면 앱처럼 아이콘을 눌러 바로 열 수 있고, 인터넷이 없어도 열려요.</div>
         <div class="set-btns"><button class="set-btn primary" id="installBtn">홈 화면에 추가</button></div>
         <div class="howto" id="howto" hidden></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-title">초기화</div>
+      <div class="card">
+        <div class="set-desc">계획표 기록만 지워요. 기분 캘린더 기록은 그대로예요.<br>지운 기록은 되돌릴 수 없으니, 먼저 백업을 내보내 두면 안심이에요.</div>
+        <button class="link-btn" id="resetBackup">먼저 백업 내보내기 →</button>
+        <div class="set-btns">
+          <button class="set-btn danger" id="resetChecks">체크 기록만 지우기</button>
+          <button class="set-btn danger" id="resetAll">전부 지우기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1078,6 +1092,33 @@ replaceBtn.onclick = () => {
   data = { tasks: pending.tasks, checks: pending.checks, breaks: pending.breaks };
   saveAll(); renderAll(); closeSheet(); toast('백업으로 바꿨어요');
 };
+
+/* ======================================================================
+   초기화 (두 번 눌러야 실행)
+   ====================================================================== */
+document.getElementById('resetBackup').onclick = () => document.getElementById('exportBtn').click();
+function armButton(btn, label, armedLabel, run){
+  let armed = false, timer = null;
+  const reset = () => { armed = false; btn.textContent = label; btn.classList.remove('armed'); };
+  btn.onclick = () => {
+    if(!armed){
+      armed = true; btn.textContent = armedLabel; btn.classList.add('armed');
+      clearTimeout(timer); timer = setTimeout(reset, 3000);
+      return;
+    }
+    clearTimeout(timer); reset(); run();
+  };
+}
+armButton(document.getElementById('resetChecks'), '체크 기록만 지우기', '한 번 더 누르면 삭제', () => {
+  if(!Object.keys(data.checks).length){ toast('지울 체크 기록이 없어요'); return; }
+  data.checks = {};
+  saveAll(); renderAll(); toast('체크 기록을 지웠어요');
+});
+armButton(document.getElementById('resetAll'), '전부 지우기', '한 번 더 누르면 삭제', () => {
+  if(!data.tasks.length && !data.breaks.length && !Object.keys(data.checks).length){ toast('지울 기록이 없어요'); return; }
+  data = emptyData(); dayKey = todayKey();
+  saveAll(); renderAll(); toast('모든 기록을 지웠어요');
+});
 
 /* ======================================================================
    홈 화면에 추가
