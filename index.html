@@ -33,7 +33,7 @@
   /* 탭 */
   .tabs{display:flex;background:#e9e7e1;border-radius:.9rem;padding:.25rem;margin-bottom:.9rem;gap:.15rem}
   .tab{flex:1;min-width:0;min-height:2.5rem;border:0;border-radius:.7rem;background:transparent;color:var(--sub);
-    font-size:.9rem;font-weight:700;padding:.3rem .2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:.85rem;font-weight:700;padding:.3rem .1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     transition:background .15s,color .15s}
   .tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
@@ -72,43 +72,26 @@
   /* 오늘 테두리: 칠한 색보다 위에 그려지도록 맨 위 겹으로 */
   .day.today::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;
     box-shadow:inset 0 0 0 2px var(--ink)}
-  /* 쉬는 날: 옅은 회색 빗금 */
-  .day.rest,.hatch{background:repeating-linear-gradient(-45deg,#e2e0da 0 3px,#f4f3ef 3px 7px)}
-  .day.rest .d{opacity:.6}
-
-  /* 쉬는 기간 */
-  .sec-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:1.6rem .3rem .6rem}
-  .sec-title{font-size:1.05rem;font-weight:700}
-  .sec-add{min-height:2.4rem;padding:0 .9rem;border-radius:.75rem;border:1px solid var(--line);background:var(--card);
-    font-size:.875rem;font-weight:700;white-space:nowrap}
-  .task .hatch{flex:none;width:2.2rem;height:2.2rem;border-radius:.6rem}
-  .task.past{opacity:.55}
-  .badge-now{display:inline-block;font-size:.7rem;font-weight:700;color:var(--fill-ink);background:var(--empty);
-    border-radius:99px;padding:.1rem .45rem;margin-left:.3rem;vertical-align:.1em}
-  .more{display:block;margin:.4rem auto 0;min-height:2.4rem;padding:0 1rem;border:0;background:transparent;
-    color:var(--sub);font-size:.8rem;font-weight:600}
-  .list-empty{background:var(--card);border-radius:1rem;padding:1rem;text-align:center;color:var(--sub);font-size:.85rem;line-height:1.5}
-  .rest-card{display:flex;align-items:center;gap:.9rem}
-  .rest-card .hatch{flex:none;width:3rem;height:3rem;border-radius:.8rem}
-  .rest-card .big{font-size:1.15rem;font-weight:800}
-  .rest-card .sm{font-size:.8rem;color:var(--sub);margin-top:.2rem;line-height:1.45}
-  .rest-note{margin-top:.6rem;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:1rem;
-    background:var(--card);font-size:.8rem;color:var(--sub);line-height:1.45}
-  .rest-note .hatch{flex:none;width:1.4rem;height:1.4rem;border-radius:.4rem}
-  .dates{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-  .dates .input{flex:1 1 8.5rem;min-width:0}
-  .dates span{color:var(--sub)}
-  .pick{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-  .pick button{min-height:2.4rem;padding:0 .9rem;border-radius:99px;border:1px solid var(--line);background:var(--card);
-    font-size:.9rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-  .pick button.on{background:var(--fill);border-color:var(--fill);color:var(--fill-on,#fff)}
-  .pick .none{font-size:.8rem;color:var(--sub)}
-  .group-title{font-size:.8rem;font-weight:700;color:var(--sub);margin:.4rem .4rem 0}
-  .wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(4rem,1fr));gap:.3rem}
-  .wk button{min-width:0;min-height:2.6rem;border-radius:.75rem;border:1px solid var(--line);background:var(--card);
-    font-size:.875rem;font-weight:700;padding:0 .1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wk button.on{background:var(--fill);border-color:var(--fill);color:var(--fill-on,#fff)}
-  .sublabel{font-size:.75rem;color:var(--sub);margin:.7rem .2rem .4rem}
+  /* 주간 */
+  .wcard{margin-bottom:.6rem}
+  .wtop{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+  .wtop .nm{font-size:1rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
+  .wnum{font-size:1.5rem;font-weight:800;color:var(--fill-ink);white-space:nowrap}
+  .wnum span{font-size:1rem;color:var(--sub);font-weight:700}
+  .wnum.none{font-size:.8rem;color:var(--sub);font-weight:600}
+  .bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.25rem;margin-top:.7rem}
+  .bcol{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}
+  .barwrap{height:3rem;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .barwrap i{display:block;width:70%;max-width:1.6rem;border-radius:.4rem .4rem .2rem .2rem;background:var(--fill);opacity:.4;transition:height .3s}
+  .bcol.cur .barwrap i{opacity:1}
+  .barwrap i.dot{width:.4rem;height:.4rem!important;border-radius:50%;background:#d6d4ce;opacity:1}
+  .bn{font-size:.65rem;color:var(--sub);white-space:nowrap;font-weight:600;line-height:1}
+  .bcol.cur .bn{color:var(--ink);font-weight:800}
+  .bdates{display:flex;justify-content:space-between;gap:.5rem;font-size:.65rem;color:var(--sub);margin-top:.45rem}
+  .wk-badge{display:inline-block;font-size:.75rem;font-weight:700;color:var(--fill-ink);background:var(--empty);
+    border-radius:99px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.2em}
+  .wkc{color:var(--fill-ink);font-weight:700}
+  .btn-icon:disabled{opacity:.35}
 
   /* 할 일 목록 */
   .add-btn{width:100%;min-height:3.1rem;border-radius:.9rem;border:0;background:var(--ink);color:#fff;
@@ -227,8 +210,9 @@
 <div class="app">
   <nav class="tabs" role="tablist">
     <button class="tab on" id="tabCal" role="tab">캘린더</button>
-    <button class="tab" id="tabTasks" role="tab">할 일</button>
+    <button class="tab" id="tabWeek" role="tab">주간</button>
     <button class="tab" id="tabDay" role="tab">하루</button>
+    <button class="tab" id="tabTasks" role="tab">할 일</button>
     <button class="tab" id="tabSet" role="tab">설정</button>
   </nav>
 
@@ -247,12 +231,21 @@
       <div class="week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
       <div class="grid" id="grid"></div>
     </div>
-    <div class="hint">할 일을 한 만큼 칸이 아래부터 칠해져요 · 빗금은 쉬는 날<br>날짜를 누르면 그날 할 일로 이동 · 좌우로 밀어 탭 이동</div>
-    <div class="sec-head">
-      <div class="sec-title">쉬는 기간</div>
-      <button class="sec-add" id="addBreak">+ 추가</button>
-    </div>
-    <div class="list" id="breakList"></div>
+    <div class="hint">할 일을 한 만큼 칸이 아래부터 칠해져요<br>날짜를 누르면 그날 할 일로 이동 · 좌우로 밀어 탭 이동</div>
+  </div>
+
+  <!-- 1-2. 주간 -->
+  <div class="view" id="viewWeek" hidden>
+    <header>
+      <div class="title" id="weekTitle"></div>
+      <div class="nav">
+        <button class="btn-icon" id="prevWeek" aria-label="지난주">‹</button>
+        <button class="btn-today" id="thisWeek">이번 주</button>
+        <button class="btn-icon" id="nextWeek" aria-label="다음 주">›</button>
+      </div>
+    </header>
+    <div id="weekBody"></div>
+    <div class="hint">숫자는 그 주에 해당하는 날 중 성공한 날 (이번 주는 오늘까지)<br>막대 높이는 성공 비율 · 막대를 누르면 그 주로 이동</div>
   </div>
 
   <!-- 2. 할 일 -->
@@ -359,54 +352,6 @@
   </div>
 </section>
 
-<!-- 쉬는 기간 추가/수정 창 -->
-<section class="sheet" id="breakSheet" aria-hidden="true">
-  <div class="grab"></div>
-  <div class="sheet-head">
-    <div class="sheet-title" id="bTitle">쉬는 기간 추가</div>
-    <button class="btn-icon" data-close aria-label="닫기">✕</button>
-  </div>
-  <div class="field">
-    <div class="label">이름</div>
-    <input class="input" id="bName" maxlength="30" placeholder="예: 제주 여행, 설 연휴" autocomplete="off">
-  </div>
-  <div class="field">
-    <div class="label">언제 쉬나요?</div>
-    <div class="seg">
-      <button id="bKindDate" class="on">날짜 지정</button>
-      <button id="bKindMonth">매월 반복</button>
-    </div>
-  </div>
-  <div class="field" id="bMonthBox" hidden>
-    <div class="sublabel">몇째 주 (여러 개 고를 수 있어요)</div>
-    <div class="wk" id="bWeeks"></div>
-    <div class="sublabel">요일</div>
-    <div class="chips" id="bDow"></div>
-    <div class="sublabel">시작일</div>
-    <input class="input" type="date" id="bFrom">
-  </div>
-  <div class="field" id="bDateBox">
-    <div class="label">기간</div>
-    <div class="dates">
-      <input class="input" type="date" id="bStart" aria-label="시작일"><span>~</span>
-      <input class="input" type="date" id="bEnd" aria-label="종료일">
-    </div>
-  </div>
-  <div class="field">
-    <div class="label">쉬는 할 일</div>
-    <div class="seg">
-      <button id="bAll" class="on">전부 쉬기</button>
-      <button id="bSome">골라서 쉬기</button>
-    </div>
-    <div class="pick" id="bPick" hidden></div>
-  </div>
-  <div class="preview" id="bPreview"></div>
-  <div class="actions">
-    <button class="ghost" id="bDel" hidden>삭제</button>
-    <button class="primary" id="bSave">저장</button>
-  </div>
-</section>
-
 <!-- 백업 불러오기 창 -->
 <section class="sheet" id="importSheet" aria-hidden="true">
   <div class="grab"></div>
@@ -432,17 +377,14 @@
      tasks:  [{ id, name, type:'week'|'cycle', days:[0~6], on, off, start:'YYYY-MM-DD', end:'YYYY-MM-DD'|null, updated }]
              → 날짜마다 복사하지 않고 "규칙"만 저장. end가 있으면 그날부터 안 보임(삭제)
      checks: { 'YYYY-MM-DD': { 할일id: true } }
-     breaks: [{ id, name, kind:'date'|'monthly', start, end, weeks:[1~4, 5=마지막], dow:0~6, until, all:true|false, tasks:[할일id], updated }]
-             ← 쉬는 기간. date는 start~end, monthly는 start부터 매월 n째 주 요일 (until이 있으면 그 전날까지)
    ====================================================================== */
 const STORE_KEY = 'planner.v1';
-const TAB_KEY = 'planner.tab';
 let memoryStore = null;
-function emptyData(){ return { tasks: [], checks: {}, breaks: [] }; }
+function emptyData(){ return { tasks: [], checks: {} }; }
 function loadAll(){
   try{
     const d = JSON.parse(localStorage.getItem(STORE_KEY));
-    return (d && Array.isArray(d.tasks)) ? { tasks: d.tasks, checks: d.checks || {}, breaks: Array.isArray(d.breaks) ? d.breaks : [] } : emptyData();
+    return (d && Array.isArray(d.tasks)) ? { tasks: d.tasks, checks: d.checks || {} } : emptyData();
   }catch(e){ return memoryStore || emptyData(); }
 }
 function saveAll(){
@@ -473,24 +415,7 @@ function isDue(t, k){
   const cyc = t.on + t.off;
   return daysBetween(t.start, k) % cyc < t.on;
 }
-/* 쉬는 기간: 그 날짜를 덮는 기간 중 이 할 일을 쉬게 하는 것 */
-function breakHits(b, k){
-  if(b.kind !== 'monthly') return b.start <= k && k <= b.end;
-  if(k < b.start || (b.until && k >= b.until)) return false;
-  const t = parseKey(k);
-  if(t.getDay() !== b.dow) return false;
-  const d = t.getDate(), last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate();
-  return b.weeks.includes(Math.ceil(d / 7)) || (b.weeks.includes(5) && d + 7 > last);
-}
-const breaksOn = k => data.breaks.filter(b => breakHits(b, k));
-const offBy = (t, k) => breaksOn(k).find(b => b.all || b.tasks.includes(t.id));
-const dueFor = k => data.tasks.filter(t => isDue(t, k));             // 원래 해당하는 할 일
-const tasksFor = k => dueFor(k).filter(t => !offBy(t, k));           // 쉬는 것 빼고 실제로 할 일
-function isRestDay(k){
-  if(breaksOn(k).some(b => b.all)) return true;
-  const due = dueFor(k);
-  return due.length > 0 && due.every(t => offBy(t, k));
-}
+const tasksFor = k => data.tasks.filter(t => isDue(t, k));
 const isChecked = (k, id) => !!(data.checks[k] && data.checks[k][id]);
 function progressOf(k){
   const list = tasksFor(k);
@@ -530,14 +455,11 @@ function renderCal(){
     const el = document.createElement('button');
     el.className = 'day' + (dow===0?' sun':'') + (dow===6?' sat':'') + (key===tk?' today':'');
     let pct = 0;
-    const rest = isRestDay(key);
-    if(rest) el.classList.add('rest');
-    else if(!p) el.classList.add('free');
+    if(!p) el.classList.add('free');
     else{ mDone += p.done; mTotal += p.total; pct = Math.round(p.done / p.total * 100); }
-    if(rest) pct = 0;
     if(pct === 100) el.classList.add('full');
     el.innerHTML = `<span class="lv" style="height:${pct}%"></span><span class="d">${d}</span>`;
-    el.setAttribute('aria-label', `${viewM+1}월 ${d}일` + (rest ? ', 쉬는 날' : p ? `, ${p.total}개 중 ${p.done}개 완료` : ', 할 일 없음'));
+    el.setAttribute('aria-label', `${viewM+1}월 ${d}일` + (p ? `, ${p.total}개 중 ${p.done}개 완료` : ', 할 일 없음'));
     el.onclick = () => openDay(key);
     grid.appendChild(el);
   }
@@ -732,147 +654,61 @@ delBtn.onclick = () => {
 };
 
 /* ======================================================================
-   1-2. 쉬는 기간 (캘린더 탭 아래)
+   1-2. 주간: 할 일마다 그 주(월~일)에 몇 번 성공했는지
+   분모 = 그 주에 해당하는 날 수 (이번 주는 오늘까지만 셈)
    ====================================================================== */
-let showPast = false;
-const WEEK_NAMES = ['', '첫째', '둘째', '셋째', '넷째', '마지막'];
-function monthlyText(b){ return `매월 ${[...b.weeks].sort().map(w => WEEK_NAMES[w]).join('·')} ${DOW[b.dow]}요일`; }
-function rangeText(b){
-  if(b.kind === 'monthly') return monthlyText(b) + (b.start > todayKey() ? ` · ${fmtMD(b.start)}부터` : '');
-  if(b.start === b.end) return fmtMDW(b.start);
-  return `${fmtMD(b.start)} ~ ${fmtMD(b.end)} · ${daysBetween(b.start, b.end) + 1}일`;
-}
-function targetText(b){
-  if(b.all) return '모든 할 일';
-  const names = data.tasks.filter(t => b.tasks.includes(t.id)).map(t => t.name);
-  return names.length ? names.join(', ') : '고른 할 일 없음';
-}
-function renderBreaks(){
-  const tk = todayKey(), box = document.getElementById('breakList');
-  const monthly = data.breaks.filter(b => b.kind === 'monthly' && !b.until);
-  const dated = data.breaks.filter(b => b.kind !== 'monthly');
-  const cur = dated.filter(b => b.end >= tk).sort((a,b) => a.start < b.start ? -1 : 1);
-  const past = dated.filter(b => b.end < tk).sort((a,b) => a.start > b.start ? -1 : 1);
-  box.innerHTML = '';
-  const title = t => box.insertAdjacentHTML('beforeend', `<div class="group-title">${t}</div>`);
-  if(!monthly.length && !cur.length && !past.length) box.innerHTML = `<div class="list-empty">여행이나 연휴처럼 쉬는 날을 등록하면<br>그 기간은 캘린더에 빗금으로 표시되고 진행률에서 빠져요</div>`;
-  const item = (b, isPast) => {
-    const el = document.createElement('button');
-    el.className = 'task' + (isPast ? ' past' : '');
-    const now = b.kind === 'monthly' ? (breakHits(b, tk) ? '<span class="badge-now">오늘 쉼</span>' : '')
-      : !isPast && b.start <= tk ? '<span class="badge-now">쉬는 중</span>' : '';
-    el.innerHTML = `<span class="hatch"></span><div class="tx"><div class="nm">${escapeHtml(b.name)}${now}</div>
-      <div class="rl">${rangeText(b)}<br>${escapeHtml(targetText(b))}</div></div><span class="ar">›</span>`;
-    el.onclick = () => openBreakSheet(b);
-    box.appendChild(el);
-  };
-  if(monthly.length){ title('매월 반복'); monthly.forEach(b => item(b, false)); }
-  if(cur.length || past.length) title('날짜 지정');
-  cur.forEach(b => item(b, false));
-  if(past.length){
-    if(showPast) past.forEach(b => item(b, true));
-    const m = document.createElement('button');
-    m.className = 'more'; m.textContent = showPast ? '지난 기간 숨기기' : `지난 기간 ${past.length}개 보기`;
-    m.onclick = () => { showPast = !showPast; renderBreaks(); };
-    box.appendChild(m);
+const weekStartOf = k => addDays(k, -((parseKey(k).getDay() + 6) % 7));   // 그 날짜가 속한 주의 월요일
+let weekKey = weekStartOf(todayKey());
+function weekStat(t, ws){
+  const tk = todayKey(); let done = 0, total = 0;
+  for(let i=0; i<7; i++){
+    const k = addDays(ws, i);
+    if(k > tk) break;
+    if(isDue(t, k)){ total++; if(isChecked(k, t.id)) done++; }
   }
+  return { done, total };
 }
-const breakSheet = document.getElementById('breakSheet');
-const bName = document.getElementById('bName'), bStart = document.getElementById('bStart'), bEnd = document.getElementById('bEnd');
-let bform = null;
-function openBreakSheet(b){
-  const tk = todayKey();
-  bform = b ? { kind:'date', weeks:[], dow:0, ...b, tasks:[...b.tasks], weeks:[...(b.weeks||[])] }
-            : { id:null, name:'', kind:'date', start:tk, end:tk, weeks:[], dow:0, all:true, tasks:[] };
-  if(bform.kind === 'monthly'){ bform.from = bform.start; bform.start = bform.end = tk; } else bform.from = tk;
-  bName.value = bform.name; bStart.value = bform.start; bEnd.value = bform.end; bFrom.value = bform.from;
-  document.getElementById('bTitle').textContent = b ? '쉬는 기간 수정' : '쉬는 기간 추가';
-  document.getElementById('bDel').hidden = !b;
-  resetBDel(); paintBreak(); openSheet(breakSheet);
+function weekRangeText(ws){
+  const we = addDays(ws, 6), a = parseKey(ws), b = parseKey(we);
+  return a.getMonth() === b.getMonth() ? `${fmtMD(ws)} ~ ${b.getDate()}일` : `${fmtMD(ws)} ~ ${fmtMD(we)}`;
 }
-const bFrom = document.getElementById('bFrom');
-const bWeeks = document.getElementById('bWeeks'), bDow = document.getElementById('bDow');
-[1,2,3,4,5].forEach(w => {
-  const c = document.createElement('button'); c.textContent = WEEK_NAMES[w]; c.dataset.w = w;
-  c.onclick = () => { const s = new Set(bform.weeks); s.has(w) ? s.delete(w) : s.add(w); bform.weeks = [...s]; paintBreak(); };
-  bWeeks.appendChild(c);
-});
-DOW.forEach((n,i) => {
-  const c = document.createElement('button');
-  c.className = 'chip' + (i===0?' sun':'') + (i===6?' sat':''); c.textContent = n; c.dataset.d = i;
-  c.onclick = () => { bform.dow = i; paintBreak(); };
-  bDow.appendChild(c);
-});
-document.getElementById('bKindDate').onclick = () => { bform.kind = 'date'; paintBreak(); };
-document.getElementById('bKindMonth').onclick = () => { bform.kind = 'monthly'; paintBreak(); };
-bFrom.onchange = () => { if(bFrom.value) bform.from = bFrom.value; paintBreak(); };
-function paintBreak(){
-  const mon = bform.kind === 'monthly';
-  document.getElementById('bKindDate').classList.toggle('on', !mon);
-  document.getElementById('bKindMonth').classList.toggle('on', mon);
-  document.getElementById('bDateBox').hidden = mon;
-  document.getElementById('bMonthBox').hidden = !mon;
-  bWeeks.querySelectorAll('button').forEach(c => c.classList.toggle('on', bform.weeks.includes(Number(c.dataset.w))));
-  bDow.querySelectorAll('button').forEach(c => c.classList.toggle('on', Number(c.dataset.d) === bform.dow));
-  document.getElementById('bAll').classList.toggle('on', bform.all);
-  document.getElementById('bSome').classList.toggle('on', !bform.all);
-  const pick = document.getElementById('bPick');
-  pick.hidden = bform.all;
-  const active = data.tasks.filter(t => !t.end);
-  pick.innerHTML = active.length ? '' : '<span class="none">아직 할 일이 없어요</span>';
-  active.forEach(t => {
-    const c = document.createElement('button');
-    c.textContent = t.name; c.classList.toggle('on', bform.tasks.includes(t.id));
-    c.onclick = () => { const s = new Set(bform.tasks); s.has(t.id) ? s.delete(t.id) : s.add(t.id); bform.tasks = [...s]; paintBreak(); };
-    pick.appendChild(c);
+const shortMD = k => { const t = parseKey(k); return `${t.getMonth()+1}/${t.getDate()}`; };
+function renderWeek(){
+  const cur = weekStartOf(todayKey()), ws = weekKey;
+  document.getElementById('weekTitle').innerHTML = escapeHtml(weekRangeText(ws)) + (ws === cur ? '<span class="wk-badge">이번 주</span>' : '');
+  document.getElementById('nextWeek').disabled = ws >= cur;
+  const weeks = []; for(let i=7; i>=0; i--) weeks.push(addDays(ws, -7*i));     // 보고 있는 주 포함 8주
+  const first = weeks[0], last = addDays(ws, 6);
+  const list = data.tasks.filter(t => t.start <= last && (!t.end || t.end > first));
+  const body = document.getElementById('weekBody');
+  if(!list.length){
+    body.innerHTML = `<div class="card empty">할 일을 추가하면<br>주마다 몇 번 성공했는지 여기에 보여요<br><button id="goTasks2">할 일 추가하러 가기</button></div>`;
+    document.getElementById('goTasks2').onclick = () => showTab('tasks');
+    return;
+  }
+  body.innerHTML = '';
+  list.forEach(t => {
+    const now = weekStat(t, ws);
+    const card = document.createElement('div');
+    card.className = 'card wcard';
+    const bars = weeks.map(w => {
+      const st = weekStat(t, w);
+      const bar = st.total === 0 ? '' : st.done === 0 ? '<i class="dot"></i>'
+        : `<i style="height:${Math.max(8, Math.round(st.done / st.total * 100))}%"></i>`;
+      return `<button class="bcol${w === ws ? ' cur' : ''}" data-w="${w}" aria-label="${shortMD(w)} 주 ${st.done}/${st.total}">
+        <span class="barwrap">${bar}</span><span class="bn">${st.total ? st.done + '/' + st.total : '–'}</span></button>`;
+    }).join('');
+    card.innerHTML = `<div class="wtop"><div class="nm">${escapeHtml(t.name)}</div>
+        ${now.total ? `<div class="wnum">${now.done}<span> / ${now.total}</span></div>` : '<div class="wnum none">해당하는 날 없음</div>'}</div>
+      <div class="bars">${bars}</div>
+      <div class="bdates"><span>${shortMD(first)}주</span><span>${ws === cur ? '이번 주' : shortMD(ws) + '주'}</span></div>`;
+    card.querySelectorAll('.bcol').forEach(b => b.onclick = () => { weekKey = b.dataset.w; renderWeek(); });
+    body.appendChild(card);
   });
-  const who = bform.all ? '모든 할 일을' : '고른 할 일을';
-  if(mon){
-    if(!bform.weeks.length){ document.getElementById('bPreview').innerHTML = '몇째 주를 하나 이상 골라주세요.'; return; }
-    const probe = { kind:'monthly', start:bform.from, weeks:bform.weeks, dow:bform.dow, until:null }, out = [];
-    let k = bform.from < todayKey() ? todayKey() : bform.from;
-    for(let i=0; i<400 && out.length<4; i++, k = addDays(k,1)) if(breakHits(probe, k)) out.push(k);
-    document.getElementById('bPreview').innerHTML = `<b>${monthlyText(probe)}</b>마다 ${who} 쉬어요<br>다음 쉬는 날 · `
-      + out.map(k => { const t=parseKey(k); return `${t.getMonth()+1}/${t.getDate()}(${DOW[t.getDay()]})`; }).join(', ');
-    return;
-  }
-  let a = bform.start, z = bform.end; if(a > z) [a, z] = [z, a];
-  document.getElementById('bPreview').innerHTML = `<b>${rangeText({start:a, end:z})}</b> 동안 ${who} 쉬어요`;
 }
-document.getElementById('bAll').onclick = () => { bform.all = true; paintBreak(); };
-document.getElementById('bSome').onclick = () => { bform.all = false; paintBreak(); };
-bStart.onchange = () => { if(bStart.value){ bform.start = bStart.value; if(bform.end < bform.start){ bform.end = bform.start; bEnd.value = bform.end; } } paintBreak(); };
-bEnd.onchange = () => { if(bEnd.value) bform.end = bEnd.value; paintBreak(); };
-document.getElementById('addBreak').onclick = () => openBreakSheet(null);
-document.getElementById('bSave').onclick = () => {
-  if(!bform.all && !bform.tasks.length){ toast('쉴 할 일을 골라주세요'); return; }
-  const mon = bform.kind === 'monthly';
-  if(mon && !bform.weeks.length){ toast('몇째 주를 하나 이상 골라주세요'); return; }
-  let a = bform.start, z = bform.end; if(a > z) [a, z] = [z, a];
-  const base = { id: bform.id || ('b' + Date.now().toString(36) + Math.random().toString(36).slice(2,6)),
-    name: bName.value.trim() || '쉬는 날', all:bform.all, tasks: bform.all ? [] : [...bform.tasks], updated: new Date().toISOString() };
-  const b = mon ? { ...base, kind:'monthly', start:bform.from, end:null, weeks:[...bform.weeks].sort(), dow:bform.dow, until:null }
-                : { ...base, kind:'date', start:a, end:z };
-  const i = data.breaks.findIndex(x => x.id === b.id);
-  if(i >= 0) data.breaks[i] = b; else data.breaks.push(b);
-  saveAll(); renderAll(); closeSheet(); toast(i >= 0 ? '수정했어요' : '쉬는 기간을 추가했어요');
-};
-const bDel = document.getElementById('bDel');
-let bDelArmed = false;
-function resetBDel(){ bDelArmed = false; bDel.textContent = '삭제'; bDel.classList.remove('armed'); }
-bDel.onclick = () => {
-  if(!bDelArmed){
-    bDelArmed = true; bDel.textContent = '한 번 더 누르면 삭제'; bDel.classList.add('armed');
-    clearTimeout(resetBDel._t); resetBDel._t = setTimeout(resetBDel, 3000);
-    return;
-  }
-  const i = data.breaks.findIndex(x => x.id === bform.id), tk = todayKey();
-  if(i >= 0 && data.breaks[i].kind === 'monthly' && data.breaks[i].start < tk){
-    // 매월 반복은 오늘부터 멈추고, 지난 날짜는 그대로 쉬는 날로 남겨요
-    data.breaks[i] = { ...data.breaks[i], until: tk, updated: new Date().toISOString() };
-  }else data.breaks = data.breaks.filter(x => x.id !== bform.id);
-  saveAll(); renderAll(); closeSheet(); toast('삭제했어요');
-};
+document.getElementById('prevWeek').onclick = () => { weekKey = addDays(weekKey, -7); renderWeek(); };
+document.getElementById('nextWeek').onclick = () => { if(weekKey < weekStartOf(todayKey())){ weekKey = addDays(weekKey, 7); renderWeek(); } };
+document.getElementById('thisWeek').onclick = () => { weekKey = weekStartOf(todayKey()); renderWeek(); };
 
 /* ======================================================================
    3. 하루
@@ -883,15 +719,6 @@ function renderDay(){
   document.getElementById('dayTitle').textContent = fmtMDW(dayKey);
   const body = document.getElementById('dayBody');
   const list = tasksFor(dayKey);
-  const offList = dueFor(dayKey).filter(t => offBy(t, dayKey));
-  const restNames = [...new Set(breaksOn(dayKey).filter(b => b.all || offList.some(t => b.tasks.includes(t.id))).map(b => b.name))];
-  if(!list.length && (offList.length || breaksOn(dayKey).some(b => b.all))){
-    body.innerHTML = `<div class="card rest-card"><span class="hatch"></span><div>
-      <div class="big">쉬는 날 🌴</div>
-      <div class="sm">${escapeHtml(restNames.join(', '))} · ${breaksOn(dayKey).some(b => b.all) ? '모든 할 일을 쉬어요'
-        : offList.map(t => escapeHtml(t.name)).join(', ') + ' 쉬는 중'}</div></div></div>`;
-    return;
-  }
   if(!list.length){
     const has = data.tasks.some(t => !t.end);
     body.innerHTML = `<div class="card empty">${has ? '이날은 할 일이 없어요 🌿' : '아직 할 일이 없어요.<br>할 일 탭에서 먼저 추가해 주세요.'}
@@ -908,7 +735,7 @@ function renderDay(){
     const lab = document.createElement('label');
     lab.className = 'check';
     lab.innerHTML = `<input type="checkbox" ${isChecked(dayKey, t.id) ? 'checked' : ''}><span class="box"></span>
-      <div class="tx"><div class="nm">${escapeHtml(t.name)}</div><div class="rl">${ruleText(t)}</div></div>`;
+      <div class="tx"><div class="nm">${escapeHtml(t.name)}</div><div class="rl">${ruleText(t)}<span class="wkc" data-id="${t.id}"></span></div></div>`;
     lab.querySelector('input').onchange = e => {
       const c = data.checks[dayKey] || (data.checks[dayKey] = {});
       if(e.target.checked) c[t.id] = true; else delete c[t.id];
@@ -917,10 +744,16 @@ function renderDay(){
     };
     box.appendChild(lab);
   });
-  if(offList.length){
-    body.insertAdjacentHTML('beforeend', `<div class="rest-note"><span class="hatch"></span>
-      <span>${offList.map(t => escapeHtml(t.name)).join(', ')} 쉬는 중 · ${escapeHtml(restNames.join(', '))}</span></div>`);
-  }
+  updateWeekCounts();
+}
+function updateWeekCounts(){   // 할 일 이름 아래 "이번 주 4/5"
+  const ws = weekStartOf(dayKey), cur = weekStartOf(todayKey());
+  document.querySelectorAll('#dayBody .wkc').forEach(el => {
+    const t = data.tasks.find(x => x.id === el.dataset.id);
+    if(!t || ws > cur){ el.textContent = ''; return; }
+    const st = weekStat(t, ws);
+    el.textContent = st.total ? ` · ${ws === cur ? '이번 주' : '그 주'} ${st.done}/${st.total}` : '';
+  });
 }
 function updateProgress(){   // 체크할 때 목록은 그대로 두고 위쪽 진행률만 갱신
   const list = tasksFor(dayKey), done = list.filter(t => isChecked(dayKey, t.id)).length;
@@ -928,6 +761,7 @@ function updateProgress(){   // 체크할 때 목록은 그대로 두고 위쪽 
   document.querySelector('#dayBody .pct').textContent = pct + '%';
   document.querySelector('#dayBody .bar i').style.width = pct + '%';
   document.querySelector('#dayBody .cnt').textContent = `${list.length}개 중 ${done}개 완료`;
+  updateWeekCounts();
 }
 function moveDay(n){ dayKey = addDays(dayKey, n); renderDay(); }
 document.getElementById('prevDay').onclick = () => moveDay(-1);
@@ -937,7 +771,7 @@ document.getElementById('today').onclick = () => { dayKey = todayKey(); renderDa
 /* ======================================================================
    탭 전환
    ====================================================================== */
-const TABS = { cal:['tabCal','viewCal'], tasks:['tabTasks','viewTasks'], day:['tabDay','viewDay'], set:['tabSet','viewSet'] };
+const TABS = { cal:['tabCal','viewCal'], week:['tabWeek','viewWeek'], day:['tabDay','viewDay'], tasks:['tabTasks','viewTasks'], set:['tabSet','viewSet'] };
 let curTab = 'cal';
 function showTab(name){
   if(!TABS[name]) name = 'cal';
@@ -950,27 +784,29 @@ function showTab(name){
   if(name === 'cal'){
     const d = parseKey(dayKey);   // 하루 탭에서 보던 달로 맞춰주기
     if(document.getElementById(TABS.day[0]).dataset.seen){ viewY = d.getFullYear(); viewM = d.getMonth(); }
-    renderCal(); renderBreaks();
+    renderCal();
   }
+  if(name === 'week') renderWeek();
   if(name === 'tasks') renderTasks();
   if(name === 'day'){ document.getElementById(TABS.day[0]).dataset.seen = 1; renderDay(); }
   if(name === 'set') updateSettings();
   window.scrollTo(0, 0);
-  try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
 }
 document.getElementById('tabCal').onclick = () => showTab('cal');
+document.getElementById('tabWeek').onclick = () => { weekKey = weekStartOf(todayKey()); showTab('week'); };
 document.getElementById('tabTasks').onclick = () => showTab('tasks');
 document.getElementById('tabDay').onclick = () => { dayKey = todayKey(); showTab('day'); };   // 위쪽 탭으로 열면 항상 오늘
 document.getElementById('tabSet').onclick = () => showTab('set');
 document.getElementById('addBtn').onclick = () => openTaskSheet(null);
 function renderAll(){ showTab(curTab); }
 /* 화면 어디서든 좌우로 밀면 옆 탭으로 (아래 창이 열려 있을 땐 안 함) */
-const TAB_ORDER = ['cal','tasks','day','set'];
+const TAB_ORDER = ['cal','week','day','tasks','set'];
 onSwipe(document.body, dir => {
   if(overlay.classList.contains('on') || dragBusy) return;
   const next = TAB_ORDER[TAB_ORDER.indexOf(curTab) + dir];
   if(!next) return;
   if(next === 'day') dayKey = todayKey();   // 탭 버튼과 똑같이 오늘로 열기
+  if(next === 'week') weekKey = weekStartOf(todayKey());
   showTab(next);
 });
 
@@ -978,8 +814,8 @@ onSwipe(document.body, dir => {
 const importSheet = document.getElementById('importSheet');
 function openSheet(s){ s.classList.add('on'); overlay.classList.add('on'); s.setAttribute('aria-hidden','false'); }
 function closeSheet(){
-  [taskSheet, importSheet, breakSheet].forEach(s => { s.classList.remove('on'); s.setAttribute('aria-hidden','true'); });
-  overlay.classList.remove('on'); fName.blur(); bName.blur();
+  [taskSheet, importSheet].forEach(s => { s.classList.remove('on'); s.setAttribute('aria-hidden','true'); });
+  overlay.classList.remove('on'); fName.blur();
 }
 overlay.onclick = closeSheet;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheet);
@@ -993,13 +829,12 @@ function toast(msg){
    4. 설정: 백업 내보내기 / 불러오기
    ====================================================================== */
 function updateSettings(){
-  const n = data.tasks.filter(t => !t.end).length, c = Object.keys(data.checks).length, r = data.breaks.length;
-  document.getElementById('setCount').textContent = (n || c || r)
-    ? `할 일 ${n}개 · 체크한 날 ${c}일 · 쉬는 기간 ${r}개가 저장되어 있어요` : '아직 저장된 기록이 없어요';
+  const n = data.tasks.filter(t => !t.end).length, c = Object.keys(data.checks).length;
+  document.getElementById('setCount').textContent = (n || c) ? `할 일 ${n}개 · 체크한 날 ${c}일이 저장되어 있어요` : '아직 저장된 기록이 없어요';
 }
 document.getElementById('exportBtn').onclick = async () => {
   if(!data.tasks.length){ toast('아직 백업할 기록이 없어요'); return; }
-  const payload = { app:'planner', version:1, exported:new Date().toISOString(), tasks:data.tasks, checks:data.checks, breaks:data.breaks };
+  const payload = { app:'planner', version:1, exported:new Date().toISOString(), tasks:data.tasks, checks:data.checks };
   const name = `planner-backup-${todayKey()}.json`;
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   try{   // 1) 휴대폰 공유창
@@ -1025,7 +860,7 @@ fileInput.onchange = async () => {
   fileInput.value = '';
   if(!pending || !pending.tasks.length){ toast('계획표 백업 파일이 아니에요'); return; }
   document.getElementById('importInfo').textContent =
-    `할 일 ${pending.tasks.filter(t=>!t.end).length}개 · 체크한 날 ${Object.keys(pending.checks).length}일 · 쉬는 기간 ${pending.breaks.length}개`;
+    `할 일 ${pending.tasks.filter(t=>!t.end).length}개 · 체크한 날 ${Object.keys(pending.checks).length}일`;
   resetReplace(); openSheet(importSheet);
 };
 function cleanData(d){
@@ -1044,18 +879,7 @@ function cleanData(d){
     const o = {}; for(const id of Object.keys(v)) if(v[id] === true && ids.has(id)) o[id] = true;
     if(Object.keys(o).length) checks[k] = o;
   }
-  const breaks = (Array.isArray(d.breaks) ? d.breaks : []).filter(b => b && typeof b.id === 'string' && isK(b.start)).map(b => {
-    const base = { id:b.id, name: typeof b.name === 'string' && b.name.trim() ? b.name.slice(0,30) : '쉬는 날', all: b.all !== false,
-      tasks: Array.isArray(b.tasks) ? b.tasks.filter(id => ids.has(id)) : [], updated: typeof b.updated === 'string' ? b.updated : '' };
-    if(b.kind === 'monthly'){
-      const weeks = Array.isArray(b.weeks) ? b.weeks.filter(w => Number.isInteger(w) && w>=1 && w<=5) : [];
-      if(!weeks.length || !Number.isInteger(b.dow) || b.dow<0 || b.dow>6) return null;
-      return { ...base, kind:'monthly', start:b.start, end:null, weeks, dow:b.dow, until: isK(b.until) ? b.until : null };
-    }
-    if(!isK(b.end)) return null;
-    return { ...base, kind:'date', start: b.start <= b.end ? b.start : b.end, end: b.start <= b.end ? b.end : b.start };
-  }).filter(Boolean);
-  return { tasks, checks, breaks };
+  return { tasks, checks };
 }
 document.getElementById('mergeBtn').onclick = () => {
   let n = 0;
@@ -1067,11 +891,6 @@ document.getElementById('mergeBtn').onclick = () => {
   for(const [k,v] of Object.entries(pending.checks)){
     const c = data.checks[k] || (data.checks[k] = {});
     for(const id of Object.keys(v)){ if(!c[id]){ c[id] = true; n++; } }
-  }
-  for(const b of pending.breaks){
-    const i = data.breaks.findIndex(x => x.id === b.id);
-    if(i < 0){ data.breaks.push(b); n++; }
-    else if((b.updated||'') > (data.breaks[i].updated||'')){ data.breaks[i] = b; n++; }
   }
   saveAll(); renderAll(); closeSheet();
   toast(n ? '백업을 합쳤어요' : '새로 추가할 내용이 없었어요');
@@ -1089,7 +908,7 @@ replaceBtn.onclick = () => {
     clearTimeout(resetReplace._t); resetReplace._t = setTimeout(resetReplace, 4000);
     return;
   }
-  data = { tasks: pending.tasks, checks: pending.checks, breaks: pending.breaks };
+  data = { tasks: pending.tasks, checks: pending.checks };
   saveAll(); renderAll(); closeSheet(); toast('백업으로 바꿨어요');
 };
 
@@ -1115,7 +934,7 @@ armButton(document.getElementById('resetChecks'), '체크 기록만 지우기', 
   saveAll(); renderAll(); toast('체크 기록을 지웠어요');
 });
 armButton(document.getElementById('resetAll'), '전부 지우기', '한 번 더 누르면 삭제', () => {
-  if(!data.tasks.length && !data.breaks.length && !Object.keys(data.checks).length){ toast('지울 기록이 없어요'); return; }
+  if(!data.tasks.length && !Object.keys(data.checks).length){ toast('지울 기록이 없어요'); return; }
   data = emptyData(); dayKey = todayKey();
   saveAll(); renderAll(); toast('모든 기록을 지웠어요');
 });
@@ -1169,10 +988,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
-let startTab = 'cal';
-try{ startTab = localStorage.getItem(TAB_KEY) || 'cal'; }catch(e){}
-if(startTab === 'day') dayKey = todayKey();
-showTab(startTab);
+showTab('cal');   // 앱을 열면 항상 캘린더부터
 </script>
 </body>
 </html>
